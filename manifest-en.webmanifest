@@ -1,0 +1,19 @@
+{
+  "name": "Unfcked App English",
+  "short_name": "Unfcked App",
+  "description": "Editable 2027 planner from the Unfcked App.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5B1238",
+  "theme_color": "#8F4050",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
