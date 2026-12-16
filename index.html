@@ -230,8 +230,7 @@ h1{font:600 clamp(39px,5vw,62px)/.95 var(--serif);color:var(--rose-d);margin:5px
   function clearTasks(){if(confirm('Delete every item in the planner? Download a backup first if you want to keep a copy.')){data.tasks=[];data.todos=[];save();render();toast('All items deleted')}}
   $('#authForm').onsubmit=e=>{e.preventDefault();doAuth()};$('#localModeBtn').onclick=startLocal;$('#signOutBtn').onclick=()=>{if(localMode){localMode=false;$('#appShell').classList.add('hidden');$('#authShell').classList.remove('hidden');$('#signOutBtn').textContent='Sign out';renderAuth()}else signOut()};
   window.addEventListener('online',syncPlanner);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncPlanner()});
-  if(sb){sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){authMode='recover';renderAuth();return}if(event==='SIGNED_OUT'){user=null;$('#appShell').classList.add('hidden');$('#authShell').classList.remove('hidden');authMode='signin';renderAuth();return}if((event==='INITIAL_SESSION'||event==='SIGNED_IN')&&session&&!user)setTimeout(()=>loadPlanner(session),0);if(event==='INITIAL_SESSION'&&!session)renderAuth()})}else authMessage('We could not load sign-in. Check your internet connection.');
-  renderAuth();
+  startLocal();
   if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker-en.js').catch(()=>{}));
 })();
 </script>
