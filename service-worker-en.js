@@ -1,4 +1,4 @@
-const CACHE = 'unfcked-app-english-v4';
+const CACHE = 'unfcked-app-english-v5';
 const CORE = ['./', './index.html', './supabase.js', './manifest-en.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
