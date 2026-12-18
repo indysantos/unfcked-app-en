@@ -1,7 +1,7 @@
 {
-  "name": "Unfcked App English",
-  "short_name": "Unfcked App",
-  "description": "Editable 2027 planner from the Unfcked App.",
+  "name": "Yap to Cash English",
+  "short_name": "Yap to Cash",
+  "description": "Editable 2027 planner from the Yap to Cash.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -9,6 +9,12 @@
   "background_color": "#5B1238",
   "theme_color": "#8F4050",
   "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
