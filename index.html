@@ -221,8 +221,8 @@ h1{font:600 clamp(39px,5vw,62px)/.95 var(--serif);color:var(--rose-d);margin:5px
     {id:'welcome-5',date:'2026-12-28',time:'15:00',duration:90,name:'Create and edit content',kind:'task',modality:'',place:'',category:'Content',priority:'normal',notes:'',done:false}
   ];
   const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-  const freshData=()=>({tasks:seed.map(x=>({...x})),todos:[],focus:'Close the year with clarity — without turning rest into guilt.'});
-  function normalizePlanner(value){const base=freshData(),v=value&&typeof value==='object'?value:{};return {...base,...v,tasks:Array.isArray(v.tasks)?v.tasks:base.tasks,content:Array.isArray(v.content)?v.content:[],todos:Array.isArray(v.todos)?v.todos.map(t=>t&&t.group==='Unfucked'?{...t,group:'Yap to Cash'}:t):[]}}
+  const freshData=()=>({tasks:[],todos:[],focus:'Close the year with clarity — without turning rest into guilt.'});
+  function normalizePlanner(value){const base=freshData(),v=value&&typeof value==='object'?value:{};return {...base,...v,tasks:Array.isArray(v.tasks)?v.tasks.filter(t=>!(t&&typeof t.id==='string'&&/^welcome-\d+$/.test(t.id))):base.tasks,content:Array.isArray(v.content)?v.content:[],todos:Array.isArray(v.todos)?v.todos.map(t=>t&&t.group==='Unfucked'?{...t,group:'Yap to Cash'}:t):[]}}
   let data=freshData(),user=null,authMode='signin',localMode=false,saveTimer=null,syncing=false,changeVersion=0,savedVersion=0;
   const cacheKey=()=>user?`${KEY}-${user.id}`:KEY;
   function cachePlanner(){const raw=JSON.stringify(data);memory=raw;try{localStorage.setItem(cacheKey(),raw)}catch(e){}}
